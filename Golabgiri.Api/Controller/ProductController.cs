@@ -1,10 +1,12 @@
 ﻿using Golabgiri.Api.Dto.ProductDto;
 using Golabgiri.Api.IServices;
+using Golabgiri.Api.Middlewares;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Golabgiri.Api.Controller;
 [Route("api/[controller]")]
 [ApiController]
+[ServiceFilter(typeof(AuthorizeActionFilter))]
 public class ProductController(IProductService productService) : ControllerBase
 {
     [HttpGet]
