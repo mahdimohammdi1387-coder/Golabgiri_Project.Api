@@ -4,39 +4,34 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace Golabgiri.Api.Middlewares;
 
-public class AuthorizeActionFilter : IAsyncActionFilter
+public class AuthorizeActionFilter(IAuthService authService) : IActionFilter
 {
-    private readonly IAuthService _authService;
     private static readonly string[] ExcludedActions = { "Register", "Login" };
-
-    public AuthorizeActionFilter(IAuthService authService)
+    public void OnActionExecuting(ActionExecutingContext context)
     {
-        _authService = authService;
-    }
-
-    public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
-    {
-        var actionName = context.ActionDescriptor.RouteValues["action"];
-
-        if (ExcludedActions.Contains(actionName))
-        {
-            await next();
-            return;
-        }
-
+        var actionName = context.ActionDescriptor.DisplayName;
+        if (ExcludedActions.Contains(actionName)) return;
         if (!context.HttpContext.Request.Headers.TryGetValue("Token", out var tokenValue))
         {
             context.Result = new UnauthorizedObjectResult("Token header is missing.");
             return;
         }
 
-        var isValid = _authService.IsValidGuid(tokenValue.ToString());
-        if (!isValid)
+        var isValid = authService.IsValidGuid(tokenValue.ToString());
+        if (isValid) return;
+        context.Result = new UnauthorizedObjectResult("Invalid or expired token."); 
+    }
+
+    public void OnActionExecuted(ActionExecutedContext context)
+    {
+        if (!context.HttpContext.Request.Headers.TryGetValue("Token", out var tokenValue))
         {
-            context.Result = new UnauthorizedObjectResult("Invalid or expired token.");
+            context.Result = new UnauthorizedObjectResult("Token header is missing.");
             return;
         }
 
-        await next();
+        var isValid = authService.IsValidGuid(tokenValue.ToString());
+        if (isValid) return;
+        context.Result = new UnauthorizedObjectResult("Invalid or expired token."); 
     }
 }

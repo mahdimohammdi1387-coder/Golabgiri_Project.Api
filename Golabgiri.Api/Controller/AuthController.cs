@@ -1,8 +1,8 @@
-﻿using Golabgiri.Api.Dto;
-using Golabgiri.Api.Dto.UserDto;
+﻿using Golabgiri.Api.Dto.UserDto;
 using Golabgiri.Api.IServices;
-using Golabgiri.Api.Middlewares;
 using Microsoft.AspNetCore.Mvc;
+
+namespace Golabgiri.Api.Controller;
 
 [Route("api/[controller]")]
 [ApiController]

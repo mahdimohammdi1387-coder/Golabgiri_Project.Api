@@ -4,16 +4,9 @@ using Microsoft.AspNetCore.Mvc.Controllers;
 namespace Golabgiri.Api.Middlewares;
 
 // Middlewares/AuthorizeMiddleware.cs
-public class AuthorizeMiddleware
+public class AuthorizeMiddleware(RequestDelegate next)
 {
-    private readonly RequestDelegate _next;
-    
     private static readonly string[] ExcludedActions = { "Register", "Login" };
-
-    public AuthorizeMiddleware(RequestDelegate next)
-    {
-        _next = next;
-    }
 
     public async Task InvokeAsync(HttpContext context, IAuthService authService)
     {
@@ -23,7 +16,7 @@ public class AuthorizeMiddleware
      
         if (actionDescriptor != null && ExcludedActions.Contains(actionDescriptor.ActionName))
         {
-            await _next(context);
+            await next(context);
             return;
         }
 
@@ -43,6 +36,6 @@ public class AuthorizeMiddleware
             return;
         }
 
-        await _next(context);
+        await next(context);
     }
 }

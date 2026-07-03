@@ -10,6 +10,7 @@ namespace Golabgiri.Api.Controller;
 public class ProductController(IProductService productService) : ControllerBase
 {
     [HttpGet]
+    [ServiceFilter(typeof(AuthorizeActionFilter))]
     public IActionResult Get()
     {
         productService.GetAll();
