@@ -27,8 +27,5 @@ public class ActivityItemConfiguration:IEntityTypeConfiguration<ActivitiesItem>
         
         builder.Property(c=>c.UnitPrice)
             .IsRequired();
-        
-        builder.Property(c=>c.TotalAmount)
-            .IsRequired();
     }
 }

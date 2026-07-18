@@ -8,10 +8,10 @@ namespace Golabgiri.Domain.Entities.Units;
 
 public class Unit:BaseEntity
 {
-    private readonly List<ActivitiesItem> _activitiesItems = new();
-    private readonly List<Production> _productions = new();
-    private readonly List<Product> _products = new(); 
-    #region relations
+    private readonly List<ActivitiesItem> _activitiesItems = [];
+    private readonly List<Production> _productions = [];
+    private readonly List<Product> _products = []; 
+    #region relationsh
     public  IReadOnlyCollection<Product> Product => _products.AsReadOnly(); 
     public  IReadOnlyCollection<Production> Production => _productions.AsReadOnly();
     public  IReadOnlyCollection<ActivitiesItem> ActivitiesItem => _activitiesItems.AsReadOnly();
@@ -31,6 +31,10 @@ public class Unit:BaseEntity
         Id = id;
         Name = name;
     }
+
+    #endregion
+
+    #region Functions
 
     #endregion
 }

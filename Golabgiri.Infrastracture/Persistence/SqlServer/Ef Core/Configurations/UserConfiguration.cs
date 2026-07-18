@@ -1,13 +1,13 @@
 ﻿using Golabgiri.Domain.Constants;
-using Golabgiri.Domain.Entities.Logins;
+using Golabgiri.Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Golabgiri.Infrastracture.Persistence.SqlServer.Configurations;
 
-public class LoginConfiguration:IEntityTypeConfiguration<Login>
+public class UserConfiguration:IEntityTypeConfiguration<User>
 {
-    public void Configure(EntityTypeBuilder<Login> builder)
+    public void Configure(EntityTypeBuilder<User> builder)
     {
         builder.ConfigureBaseEntityId();
 

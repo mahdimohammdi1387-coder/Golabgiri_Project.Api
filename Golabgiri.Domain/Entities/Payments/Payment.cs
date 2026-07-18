@@ -11,9 +11,7 @@ public class Payment:BaseEntityId
     public decimal Amount { get;private set; }
 
     #region Relations
-
-    public Transaction Transaction { get; private set; } = null!;
-
+    
     #endregion
 
     #region Constructors

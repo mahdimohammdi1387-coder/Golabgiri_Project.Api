@@ -19,9 +19,6 @@ public class TransactionConfiguration:IEntityTypeConfiguration<Transaction>
         
         builder.Property(c=>c.TransactionType)
             .IsRequired();
-        
-        builder.Property(c=>c.TotalAmount)
-            .IsRequired();
 
         builder.Property(c => c.Description)
             .HasMaxLength(BaseConstant.DescriptionMaxLength);

@@ -9,7 +9,7 @@ namespace Golabgiri.Domain.Entities.Customers;
 
 public class Customer:BaseEntity
 {
-    private readonly List<Transaction> _transactions = new();
+    private readonly List<Transaction> _transactions = [];
     
     public string Family { get;private set; } = null!;
     public CustomerType CustomerType { get;private set; }
@@ -31,27 +31,31 @@ public class Customer:BaseEntity
         
     }
 
-    public Customer(long id,string name,CustomerType customerType ,string family, string phoneNumber, string? address, decimal debit, decimal credit)
+    public Customer(long id,string name,CustomerType customerType ,string family, string phoneNumber, string? address)
     {
         Guard.AgainstInvalidId(id);
         Guard.AgainstNullOrEmpty(name);
         Guard.AgainstNullOrEmpty(family);
         SetPhoneNumber(phoneNumber);
-        Guard.AgainstNegativeAmount(debit);
-        Guard.AgainstNegativeAmount(credit);
         Id = id;
         Name = name;
         Family = family;
         CustomerType = customerType;
         Address = address;
-        Debit = debit;
-        Credit = credit;
+        Debit = 0;
+        Credit = 0;
     }
 
     #endregion
 
     #region Functions
 
+    public void AddTransaction(TransactionType transactionType, string description)
+    {
+        var transaction=new Transaction(_transactions.Count+1,Id,transactionType,description);
+        _transactions.Add(transaction);
+    }
+    
     private void SetPhoneNumber(string phoneNumber)
     {
         Guard.AgainstNullOrEmpty(phoneNumber);

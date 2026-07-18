@@ -1,21 +1,21 @@
 ﻿using Golabgiri.Domain.SharedKernels;
 using Golabgiri.Domain.SharedKernels.BaseValids;
 
-namespace Golabgiri.Domain.Entities.Logins;
+namespace Golabgiri.Domain.Entities.Users;
 
-public class Login:BaseEntity
+public class User:BaseEntity
 {
     public string UserName { get;private set; } = null!;
     public string Password { get;private set; } = null!;
 
     #region Constructors
 
-    private Login()
+    private User()
     {
         
     }
 
-    public Login(long userId, string userName, string password)
+    public User(long userId, string userName, string password)
     {
         Guard.AgainstInvalidId(userId);
         Guard.AgainstNullOrEmpty(userName);
