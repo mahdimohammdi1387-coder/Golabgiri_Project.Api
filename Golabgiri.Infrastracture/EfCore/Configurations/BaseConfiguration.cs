@@ -5,7 +5,7 @@ using Golabgiri.Domain.SharedKernels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Golabgiri.Infrastracture.Persistence.SqlServer.Configurations;
+namespace Golabgiri.Infrastracture.EfCore.Configurations;
 
 public static class EntityTypeBuilderExtensions
 {
@@ -23,5 +23,8 @@ public static class EntityTypeBuilderExtensions
         where TEntity : BaseEntityId
     {
         builder.HasKey(x => x.Id);
+
+        builder.Property(x => x.IsDelete)
+            .IsRequired();
     }
 }

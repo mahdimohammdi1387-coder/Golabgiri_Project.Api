@@ -3,7 +3,7 @@ using Golabgiri.Domain.SharedKernels.BaseValids;
 
 namespace Golabgiri.Domain.Entities.Users;
 
-public class User:BaseEntity
+public class User:BaseEntityId
 {
     public string UserName { get;private set; } = null!;
     public string Password { get;private set; } = null!;
@@ -15,16 +15,25 @@ public class User:BaseEntity
         
     }
 
-    public User(long userId, string userName, string password)
+    public User(string userName, string password)
     {
-        Guard.AgainstInvalidId(userId);
         Guard.AgainstNullOrEmpty(userName);
         Guard.AgainstNullOrEmpty(password);
         UserName = userName;
         Password = password;
-        Id = userId;
     }
 
     #endregion
-    
+
+    #region Functions
+
+    public void Update(string userName, string password)
+    {
+        Guard.AgainstNullOrEmpty(userName);
+        Guard.AgainstNullOrEmpty(password);
+        UserName = userName;
+        Password = password;
+    }
+
+    #endregion
 }

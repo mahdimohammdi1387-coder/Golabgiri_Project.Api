@@ -31,13 +31,11 @@ public class Customer:BaseEntity
         
     }
 
-    public Customer(long id,string name,CustomerType customerType ,string family, string phoneNumber, string? address)
+    public Customer(string name,CustomerType customerType ,string family, string phoneNumber, string? address)
     {
-        Guard.AgainstInvalidId(id);
         Guard.AgainstNullOrEmpty(name);
         Guard.AgainstNullOrEmpty(family);
         SetPhoneNumber(phoneNumber);
-        Id = id;
         Name = name;
         Family = family;
         CustomerType = customerType;
@@ -50,9 +48,19 @@ public class Customer:BaseEntity
 
     #region Functions
 
+    public void Update(string name,string family ,CustomerType customerType, string? address)
+    {
+        Guard.AgainstNullOrEmpty(name);
+        Name=name;
+        Guard.AgainstNullOrEmpty(family);
+        Family=family;
+        Address=address;
+        CustomerType=customerType;
+    }
+    
     public void AddTransaction(TransactionType transactionType, string description)
     {
-        var transaction=new Transaction(_transactions.Count+1,Id,transactionType,description);
+        var transaction=new Transaction(Id,transactionType,description);
         _transactions.Add(transaction);
     }
     

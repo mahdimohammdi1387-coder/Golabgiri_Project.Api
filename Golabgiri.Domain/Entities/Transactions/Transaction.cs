@@ -32,11 +32,9 @@ public class Transaction: BaseEntityId
         
     }
 
-    public Transaction(long id,long customerId,TransactionType transactionType,string? description)
+    public Transaction(long customerId,TransactionType transactionType,string? description)
     {
-        Guard.AgainstInvalidId(id);
         Guard.AgainstInvalidId(customerId);
-        Id = id;
         CustomerId = customerId;
         TransactionType = transactionType;
         DateTime = DateTime.UtcDateTime;
@@ -49,14 +47,14 @@ public class Transaction: BaseEntityId
 
     public void AddItem(Product product)
     {
-        var item=new ActivitiesItem(_activitiesItems.Count+1,Id,ActivityItem.Transaction,product.Id,product.Value,
-            product.UnitPrice,product.ProductUnitId);
+        var item=new ActivitiesItem(Id,ActivityItem.Transaction,product.Id,product.Value,
+            product.UnitPrice);
         _activitiesItems.Add(item);
     }
 
     public void AddPayment(decimal amount)
     {
-        var payment=new Payment(_payments.Count+1,Id,amount); 
+        var payment=new Payment(Id,amount); 
         _payments.Add(payment);
         TransactionStatus=TransactionStatus.Pending;
     }

@@ -1,3 +1,8 @@
-﻿namespace Golabgiri.Application.Dtos;
+﻿using System.ComponentModel.DataAnnotations;
 
-public record UserDto(long Id, string UserName,string Password);
+namespace Golabgiri.Application.Dtos;
+
+public record UserDto(
+    long Id,
+    string UserName,
+    string Password);

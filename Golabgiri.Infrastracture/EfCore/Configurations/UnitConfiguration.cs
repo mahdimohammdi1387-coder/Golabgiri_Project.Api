@@ -4,7 +4,7 @@ using Golabgiri.Domain.Entities.Units;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Golabgiri.Infrastracture.Persistence.SqlServer.Configurations;
+namespace Golabgiri.Infrastracture.EfCore.Configurations;
 
 public class UnitConfiguration: IEntityTypeConfiguration<Unit>
 {

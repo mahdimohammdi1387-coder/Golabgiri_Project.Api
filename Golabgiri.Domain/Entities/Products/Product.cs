@@ -26,12 +26,10 @@ public class Product : BaseEntity
     private Product() { }
 
 
-    public Product(long id,string name, long productUnitId,decimal unitPrice ,string? description = null)
+    public Product(string name, long productUnitId,decimal unitPrice ,string? description = null)
     {
-        Guard.AgainstInvalidId(id);
         Guard.AgainstNullOrEmpty(name);
         Guard.AgainstInvalidId(productUnitId);
-        Id = id;
         Name = name;
         Value = 0;
         ProductUnitId = productUnitId;
@@ -46,7 +44,7 @@ public class Product : BaseEntity
 
     public void AddProduction(string description)
     {
-        var production=new Production(_productions.Count+1,Id,UnitPrice,Value,ProductUnitId,description);
+        var production=new Production(Id,UnitPrice,Value,description);
         _productions.Add(production);
     }
 

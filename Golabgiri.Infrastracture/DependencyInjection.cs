@@ -12,7 +12,7 @@ public static class DependencyInjection
     public static void RegisterInfrastracture(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("Default")));
+            options.UseNpgsql(configuration.GetConnectionString("Postgre")));
         
         services.AddScoped<IUserRepository,UserRepository>();
         services.AddScoped<IUnitRepository,UnitRepository>();

@@ -14,7 +14,6 @@ public class ActivitiesItem:BaseEntityId
     public long ActivityId { get;private set; }
     public long ProductId { get;private set; }
     public decimal Value { get;private set; }
-    public long ProductUnitId { get;private set; }
     public decimal UnitPrice { get;private set; }
 
     #region Constractors
@@ -24,20 +23,16 @@ public class ActivitiesItem:BaseEntityId
             
     }
 
-    public ActivitiesItem(long id,long activityId, ActivityItem activityItem, long productId, decimal value, decimal unitPrice,long productUnitId)
-    {
-        Guard.AgainstInvalidId(id);
+    public ActivitiesItem(long activityId, ActivityItem activityItem, long productId, decimal value, decimal unitPrice)
+    { 
         Guard.AgainstInvalidId(productId);
         Guard.AgainstNegativeAmount(unitPrice);
         Guard.AgainstNegativeValue(value);
-        Guard.AgainstInvalidId(productUnitId);
         Guard.AgainstInvalidId(activityId);
-        Id = id;
         ActivityItem = activityItem;
         ProductId = productId;
         Value = value;
         UnitPrice = unitPrice;
-        ProductUnitId = productUnitId;
         ActivityId = activityId;
     }
 

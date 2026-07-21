@@ -27,7 +27,42 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
         #region Relation
-
+           modelBuilder.Entity<Product>()
+               .HasMany(x=>x.Productions)
+               .WithOne()
+               .HasForeignKey(x => x.ProductId)
+               .OnDelete(DeleteBehavior.Restrict);
+           
+           modelBuilder.Entity<Production>()
+               .HasMany(x=>x.ActivitiesItem)
+               .WithOne()
+               .HasForeignKey(x => x.ActivityId)
+               .OnDelete(DeleteBehavior.Restrict);
+           
+           modelBuilder.Entity<Transaction>()
+               .HasMany(x=>x.ActivitiesItem)
+               .WithOne()
+               .HasForeignKey(x=>x.ActivityId)
+               .OnDelete(DeleteBehavior.Restrict);
+           
+           modelBuilder.Entity<Transaction>()
+               .HasMany(x=>x.Payment)
+               .WithOne()
+               .HasForeignKey(x=>x.TransactionId)
+               .OnDelete(DeleteBehavior.Restrict);
+           
+           modelBuilder.Entity<Unit>()
+               .HasMany(x=>x.Product)
+               .WithOne()
+               .HasForeignKey(x=>x.ProductUnitId)
+               .OnDelete(DeleteBehavior.Restrict);
+           
+           modelBuilder.Entity<Customer>()
+               .HasMany(x=>x.Transactions)
+               .WithOne()
+               .HasForeignKey(x=>x.CustomerId)
+               .OnDelete(DeleteBehavior.Restrict);
+           
         #endregion
     }
     

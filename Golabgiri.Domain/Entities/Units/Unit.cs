@@ -8,13 +8,10 @@ namespace Golabgiri.Domain.Entities.Units;
 
 public class Unit:BaseEntity
 {
-    private readonly List<ActivitiesItem> _activitiesItems = [];
-    private readonly List<Production> _productions = [];
     private readonly List<Product> _products = []; 
     #region relationsh
     public  IReadOnlyCollection<Product> Product => _products.AsReadOnly(); 
-    public  IReadOnlyCollection<Production> Production => _productions.AsReadOnly();
-    public  IReadOnlyCollection<ActivitiesItem> ActivitiesItem => _activitiesItems.AsReadOnly();
+    
     #endregion
 
     #region Constructors
@@ -24,11 +21,9 @@ public class Unit:BaseEntity
         
     }
 
-    public Unit(long id, string name)
+    public Unit(string name)
     {
-        Guard.AgainstInvalidId(id);
         Guard.AgainstNullOrEmpty(name);
-        Id = id;
         Name = name;
     }
 
@@ -36,5 +31,11 @@ public class Unit:BaseEntity
 
     #region Functions
 
+    public void Update(string name)
+    {
+        Guard.AgainstNullOrEmpty(name);
+        Name = name;
+    }
+    
     #endregion
 }

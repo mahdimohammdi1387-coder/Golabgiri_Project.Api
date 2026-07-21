@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Golabgiri.Infrastracture.Persistence.SqlServer.Configurations;
+namespace Golabgiri.Infrastracture.EfCore.Configurations;
 
 public class ActivityItemConfiguration:IEntityTypeConfiguration<ActivitiesItem>
 {
@@ -17,9 +17,6 @@ public class ActivityItemConfiguration:IEntityTypeConfiguration<ActivitiesItem>
             .IsRequired();
         
         builder.Property(c=>c.ProductId)
-            .IsRequired();
-        
-        builder.Property(c=>c.ProductUnitId)
             .IsRequired();
         
         builder.Property(c=>c.Value)

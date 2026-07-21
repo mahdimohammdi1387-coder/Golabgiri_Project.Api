@@ -20,12 +20,10 @@ public class Payment:BaseEntityId
     {
         
     }
-    public Payment(long id,long transactionId, decimal amount)
+    public Payment(long transactionId, decimal amount)
     {
-        Guard.AgainstInvalidId(id);
         Guard.AgainstInvalidId(transactionId);
         Guard.AgainstNegativeAmount(amount);
-        Id = id;
         TransactionId = transactionId;
         DateTime = DateTime.UtcDateTime;
         Amount = amount;

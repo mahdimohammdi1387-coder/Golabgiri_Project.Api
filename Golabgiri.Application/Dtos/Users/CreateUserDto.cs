@@ -1,3 +1,12 @@
-﻿namespace Golabgiri.Application.Dtos;
+﻿using System.ComponentModel.DataAnnotations;
+using Golabgiri.Application.Constants;
 
-public record CreateUserDto(string UserName,string Password);
+namespace Golabgiri.Application.Dtos;
+
+public record CreateUserDto(
+    [Display(Name = "نام کاربری")]
+    [MaxLength(LengthConstants.NameMaxLength)]
+    string UserName,
+    [Display(Name = "رمز عبور")]
+    [MaxLength(LengthConstants.NameMaxLength)]
+    string Password);

@@ -15,7 +15,6 @@ public class Production:BaseEntityId
     public DateTimeOffset DateTime { get;private set; }
     public decimal UnitPrice { get;private set; }
     public decimal Value { get;private set; }
-    public long UnitId { get;private set; }
     public string? Description { get;private set; } = null!;
 
     #region Relations
@@ -31,19 +30,15 @@ public class Production:BaseEntityId
         
     }
 
-    public Production(long id,long productId,decimal unitPrice,decimal value,long unitId,string? description)
+    public Production(long productId,decimal unitPrice,decimal value,string? description)
     {
-        Guard.AgainstInvalidId(id);
         Guard.AgainstInvalidId(productId);
         Guard.AgainstNegativeAmount(unitPrice);
         Guard.AgainstNegativeValue(value);
-        Guard.AgainstInvalidId(unitId);
-        Id = id;
         ProductId = productId;
         DateTime = DateTime.UtcDateTime;
         UnitPrice = unitPrice;
         Value = value;
-        UnitId = unitId;
         Description=description;
     }
     #endregion
@@ -52,8 +47,8 @@ public class Production:BaseEntityId
 
     public void AddItem(Product product)
     {
-        var item=new ActivitiesItem(_activitiesItems.Count+1,Id,ActivityItem.Production,product.Id,product.Value,
-            product.UnitPrice,product.ProductUnitId);
+        var item=new ActivitiesItem(Id,ActivityItem.Production,product.Id,product.Value,
+            product.UnitPrice);
         _activitiesItems.Add(item);
     }
     

@@ -1,3 +1,15 @@
-﻿namespace Golabgiri.Application.Dtos;
+﻿using System.ComponentModel.DataAnnotations;
+using Golabgiri.Application.Constants;
 
-public record CreateProductDto(string Name,long ProductUnitId,decimal UnitPrice,string? Description);
+namespace Golabgiri.Application.Dtos;
+
+public record CreateProductDto(
+    [Display(Name = "کالا")]
+    [MaxLength(LengthConstants.NameMaxLength)]
+    string Name,
+    [Display(Name = "واحد")]
+    long ProductUnitId,
+    [Display(Name = "قیمت واحد")]
+    decimal UnitPrice,
+    [Display(Name = "توضیحات")]
+    string? Description);

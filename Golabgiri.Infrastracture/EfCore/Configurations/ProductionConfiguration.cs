@@ -3,7 +3,7 @@ using Golabgiri.Domain.Entities.Productions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Golabgiri.Infrastracture.Persistence.SqlServer.Configurations;
+namespace Golabgiri.Infrastracture.EfCore.Configurations;
 
 public class ProductionConfiguration:IEntityTypeConfiguration<Production
 >
@@ -19,9 +19,6 @@ public class ProductionConfiguration:IEntityTypeConfiguration<Production
             .IsRequired();
 
         builder.Property(c => c.UnitPrice)
-            .IsRequired();
-        
-        builder.Property(c=>c.UnitId)
             .IsRequired();
 
         builder.Property(c => c.Description)

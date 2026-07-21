@@ -23,7 +23,7 @@ public class ProductService(IProductRepository productRepository)
 
     public async Task<ProductDto> CreateAsync(CreateProductDto dto, CancellationToken cancellationToken = default)
     {
-        var product = new Product(0, dto.Name,dto.ProductUnitId, dto.UnitPrice,dto.Description);
+        var product = new Product(dto.Name,dto.ProductUnitId, dto.UnitPrice,dto.Description);
 
         await productRepository.AddAsync(product, cancellationToken);
         await productRepository.SaveChangesAsync(cancellationToken);
