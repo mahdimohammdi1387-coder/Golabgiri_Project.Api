@@ -1,10 +1,10 @@
 ﻿using FluentValidation;
-using Golabgiri.Application.Dtos;
 using Golabgiri.Presentation.Constants;
+using Golabgiri.Presentation.Contracts.Users;
 
 namespace Golabgiri.Presentation.Validations;
 
-public class UserValidator:AbstractValidator<CreateUserDto>
+public class UserValidator:AbstractValidator<CreateUserResponse>
 {
     public UserValidator()
     {

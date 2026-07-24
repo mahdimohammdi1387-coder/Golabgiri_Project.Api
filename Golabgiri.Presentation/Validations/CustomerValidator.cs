@@ -1,11 +1,10 @@
 ﻿using FluentValidation;
-using Golabgiri.Application.Dtos;
-using Golabgiri.Domain.Entities.Customers;
 using Golabgiri.Presentation.Constants;
+using Golabgiri.Presentation.Contracts.Customers;
 
 namespace Golabgiri.Presentation.Validations;
 
-public class CustomerValidator:AbstractValidator<CreateCustomerDto>
+public class CustomerValidator:AbstractValidator<CreateCustomerRequest>
 {
     public CustomerValidator()
     {

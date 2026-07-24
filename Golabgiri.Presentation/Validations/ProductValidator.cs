@@ -1,11 +1,10 @@
 ﻿using FluentValidation;
-using Golabgiri.Application.Dtos;
-using Golabgiri.Domain.Entities.Products;
 using Golabgiri.Presentation.Constants;
+using Golabgiri.Presentation.Contracts.Products;
 
 namespace Golabgiri.Presentation.Validations;
 
-public class ProductValidator:AbstractValidator<CreateProductDto>
+public class ProductValidator:AbstractValidator<CreateProductResponse>
 {
     public ProductValidator()
     {
